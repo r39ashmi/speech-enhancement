@@ -1,67 +1,137 @@
-<!doctype html><meta charset="utf-8"><title>SE listening samples</title><style>body{font:14px system-ui;margin:24px}td,th{padding:6px 10px;border-bottom:1px solid #ccc;text-align:left}audio{width:250px}</style>
-<h2>Listening samples (seed 0, 1200 steps)</h2><p>PESQ-WB is shown under each player. All clips have the same 4x gain.</p>
-<h3>-5 dB, dry</h3><table><tr><th>System</th><th>utt 0</th><th>utt 5</th><th>utt 10</th></tr>
-<tr><th>Noisy input</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__0_noisy.wav"></audio><br>PESQ 1.062</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__0_noisy.wav"></audio><br>PESQ 1.085</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__0_noisy.wav"></audio><br>PESQ 1.026</td>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speech Enhancement Listening Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* layout: heading, then one comparison table per condition */
+:root{--bg:#f5f7f8;--panel:#fff;--fg:#17232b;--muted:#566873;--line:#d5dee3;--accent:#0a6c74;--ref:#e8f2f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171b;--panel:#172127;--fg:#e3ecef;--muted:#94a8b1;--line:#2b3b44;--accent:#5cc4cc;--ref:#1b2e33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171b;--panel:#172127;--fg:#e3ecef;--muted:#94a8b1;--line:#2b3b44;--accent:#5cc4cc;--ref:#1b2e33;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:0 auto;padding-block:32px}
+h1{font-size:28px;margin:0 0 8px;text-wrap:balance}h2{font-size:18px;margin:32px 0 10px}
+p{max-width:65ch;margin:0 0 8px;color:var(--muted)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child>*{border-bottom:0}
+tbody th{position:sticky;left:0;background:var(--panel);z-index:1;min-width:130px;max-width:190px}
+tbody th small{display:block;font-weight:400;color:var(--muted)}
+tr.ref>*,tbody tr.ref th{background:var(--ref)}
+audio{width:230px;display:block}
+.score{font:13px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--muted)}
+.best{color:var(--accent);font-weight:600}
+footer{margin-top:32px;font-size:13px}a{color:var(--accent)}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<main>
+<h1>Speech Enhancement Listening Bench</h1>
+<p>Compare four training losses (R0 to R3) on the same clips. Each loss was trained once (seed 0, 1200 steps), so treat what you hear as illustrative and not as a ranking.</p>
+<p>The number under a player is PESQ-WB against the clean target (higher is better). The highest score in each column is highlighted. All clips share the same 4x gain. Starting one player pauses the others.</p>
+<h2>-5 dB SNR, dry</h2><div class="scroll"><table><thead><tr><th></th><th>Utterance 0</th><th>Utterance 5</th><th>Utterance 10</th></tr></thead><tbody>
+<tr><th scope="row">Noisy input<small>Unprocessed mixture</small></th>
+<td><audio controls preload="none" aria-label="Noisy input, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__0_noisy.wav"></audio><span class="score">PESQ 1.062</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__0_noisy.wav"></audio><span class="score">PESQ 1.085</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__0_noisy.wav"></audio><span class="score">PESQ 1.026</span></td>
 </tr>
-<tr><th>Clean target</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__1_target.wav"></audio></td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__1_target.wav"></audio></td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__1_target.wav"></audio></td>
+<tr class=ref><th scope="row">Clean target<small>Reference</small></th>
+<td><audio controls preload="none" aria-label="Clean target, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__1_target.wav"></audio></td>
 </tr>
-<tr><th>R0: compressed (c=0.3)</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__2_R0.wav"></audio><br>PESQ 1.059</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__2_R0.wav"></audio><br>PESQ 1.087</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__2_R0.wav"></audio><br>PESQ 1.042</td>
+<tr><th scope="row">R0<small>Compressed spectral, c = 0.3</small></th>
+<td><audio controls preload="none" aria-label="R0, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__2_R0.wav"></audio><span class="score">PESQ 1.059</span></td>
+<td><audio controls preload="none" aria-label="R0, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__2_R0.wav"></audio><span class="score">PESQ 1.087</span></td>
+<td><audio controls preload="none" aria-label="R0, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__2_R0.wav"></audio><span class="score">PESQ 1.042</span></td>
 </tr>
-<tr><th>R1: + complex</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__2_R1.wav"></audio><br>PESQ 1.088</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__2_R1.wav"></audio><br>PESQ 1.140</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__2_R1.wav"></audio><br>PESQ 1.075</td>
+<tr><th scope="row">R1<small>R0 + complex term</small></th>
+<td><audio controls preload="none" aria-label="R1, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__2_R1.wav"></audio><span class="score best">PESQ 1.088</span></td>
+<td><audio controls preload="none" aria-label="R1, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__2_R1.wav"></audio><span class="score">PESQ 1.140</span></td>
+<td><audio controls preload="none" aria-label="R1, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__2_R1.wav"></audio><span class="score best">PESQ 1.075</span></td>
 </tr>
-<tr><th>R2: + multi-res</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__2_R2.wav"></audio><br>PESQ 1.076</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__2_R2.wav"></audio><br>PESQ 1.160</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__2_R2.wav"></audio><br>PESQ 1.066</td>
+<tr><th scope="row">R2<small>R1 + multi-resolution</small></th>
+<td><audio controls preload="none" aria-label="R2, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__2_R2.wav"></audio><span class="score">PESQ 1.076</span></td>
+<td><audio controls preload="none" aria-label="R2, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__2_R2.wav"></audio><span class="score best">PESQ 1.160</span></td>
+<td><audio controls preload="none" aria-label="R2, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__2_R2.wav"></audio><span class="score">PESQ 1.066</span></td>
 </tr>
-<tr><th>R3: + over-suppression</th>
-<td><audio controls preload="metadata" src="m5dB_dry_utt0__2_R3.wav"></audio><br>PESQ 1.081</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt5__2_R3.wav"></audio><br>PESQ 1.135</td>
-<td><audio controls preload="metadata" src="m5dB_dry_utt10__2_R3.wav"></audio><br>PESQ 1.062</td>
+<tr><th scope="row">R3<small>R2 + over-suppression penalty</small></th>
+<td><audio controls preload="none" aria-label="R3, -5 dB SNR, dry, utterance 0" src="m5dB_dry_utt0__2_R3.wav"></audio><span class="score">PESQ 1.081</span></td>
+<td><audio controls preload="none" aria-label="R3, -5 dB SNR, dry, utterance 5" src="m5dB_dry_utt5__2_R3.wav"></audio><span class="score">PESQ 1.135</span></td>
+<td><audio controls preload="none" aria-label="R3, -5 dB SNR, dry, utterance 10" src="m5dB_dry_utt10__2_R3.wav"></audio><span class="score">PESQ 1.062</span></td>
 </tr>
-</table>
-<h3>5 dB, reverb</h3><table><tr><th>System</th><th>utt 0</th><th>utt 5</th><th>utt 10</th></tr>
-<tr><th>Noisy input</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__0_noisy.wav"></audio><br>PESQ 1.112</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__0_noisy.wav"></audio><br>PESQ 1.167</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__0_noisy.wav"></audio><br>PESQ 1.079</td>
+</tbody></table></div>
+<h2>5 dB SNR, dry</h2><div class="scroll"><table><thead><tr><th></th><th>Utterance 0</th><th>Utterance 5</th><th>Utterance 10</th></tr></thead><tbody>
+<tr><th scope="row">Noisy input<small>Unprocessed mixture</small></th>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__0_noisy.wav"></audio><span class="score">PESQ 1.198</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__0_noisy.wav"></audio><span class="score">PESQ 1.134</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__0_noisy.wav"></audio><span class="score">PESQ 1.325</span></td>
 </tr>
-<tr><th>Clean target</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__1_target.wav"></audio></td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__1_target.wav"></audio></td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__1_target.wav"></audio></td>
+<tr class=ref><th scope="row">Clean target<small>Reference</small></th>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__1_target.wav"></audio></td>
 </tr>
-<tr><th>R0: compressed (c=0.3)</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__2_R0.wav"></audio><br>PESQ 1.317</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__2_R0.wav"></audio><br>PESQ 1.249</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__2_R0.wav"></audio><br>PESQ 1.127</td>
+<tr><th scope="row">R0<small>Compressed spectral, c = 0.3</small></th>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__2_R0.wav"></audio><span class="score">PESQ 1.194</span></td>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__2_R0.wav"></audio><span class="score">PESQ 1.330</span></td>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__2_R0.wav"></audio><span class="score">PESQ 1.209</span></td>
 </tr>
-<tr><th>R1: + complex</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__2_R1.wav"></audio><br>PESQ 1.549</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__2_R1.wav"></audio><br>PESQ 1.442</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__2_R1.wav"></audio><br>PESQ 1.157</td>
+<tr><th scope="row">R1<small>R0 + complex term</small></th>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__2_R1.wav"></audio><span class="score">PESQ 1.331</span></td>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__2_R1.wav"></audio><span class="score">PESQ 1.633</span></td>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__2_R1.wav"></audio><span class="score best">PESQ 1.528</span></td>
 </tr>
-<tr><th>R2: + multi-res</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__2_R2.wav"></audio><br>PESQ 1.612</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__2_R2.wav"></audio><br>PESQ 1.412</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__2_R2.wav"></audio><br>PESQ 1.221</td>
+<tr><th scope="row">R2<small>R1 + multi-resolution</small></th>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__2_R2.wav"></audio><span class="score best">PESQ 1.356</span></td>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__2_R2.wav"></audio><span class="score">PESQ 1.623</span></td>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__2_R2.wav"></audio><span class="score">PESQ 1.516</span></td>
 </tr>
-<tr><th>R3: + over-suppression</th>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt0__2_R3.wav"></audio><br>PESQ 1.612</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt5__2_R3.wav"></audio><br>PESQ 1.384</td>
-<td><audio controls preload="metadata" src="p5dB_reverb_utt10__2_R3.wav"></audio><br>PESQ 1.183</td>
+<tr><th scope="row">R3<small>R2 + over-suppression penalty</small></th>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, dry, utterance 0" src="p5dB_dry_utt0__2_R3.wav"></audio><span class="score">PESQ 1.333</span></td>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, dry, utterance 5" src="p5dB_dry_utt5__2_R3.wav"></audio><span class="score best">PESQ 1.817</span></td>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, dry, utterance 10" src="p5dB_dry_utt10__2_R3.wav"></audio><span class="score">PESQ 1.522</span></td>
 </tr>
-</table>
-<script>document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true)</script>
+</tbody></table></div>
+<h2>5 dB SNR, with reverb</h2><div class="scroll"><table><thead><tr><th></th><th>Utterance 0</th><th>Utterance 5</th><th>Utterance 10</th></tr></thead><tbody>
+<tr><th scope="row">Noisy input<small>Unprocessed mixture</small></th>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__0_noisy.wav"></audio><span class="score">PESQ 1.112</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__0_noisy.wav"></audio><span class="score">PESQ 1.167</span></td>
+<td><audio controls preload="none" aria-label="Noisy input, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__0_noisy.wav"></audio><span class="score">PESQ 1.079</span></td>
+</tr>
+<tr class=ref><th scope="row">Clean target<small>Reference</small></th>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__1_target.wav"></audio></td>
+<td><audio controls preload="none" aria-label="Clean target, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__1_target.wav"></audio></td>
+</tr>
+<tr><th scope="row">R0<small>Compressed spectral, c = 0.3</small></th>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__2_R0.wav"></audio><span class="score">PESQ 1.317</span></td>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__2_R0.wav"></audio><span class="score">PESQ 1.249</span></td>
+<td><audio controls preload="none" aria-label="R0, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__2_R0.wav"></audio><span class="score">PESQ 1.127</span></td>
+</tr>
+<tr><th scope="row">R1<small>R0 + complex term</small></th>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__2_R1.wav"></audio><span class="score">PESQ 1.549</span></td>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__2_R1.wav"></audio><span class="score best">PESQ 1.442</span></td>
+<td><audio controls preload="none" aria-label="R1, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__2_R1.wav"></audio><span class="score">PESQ 1.157</span></td>
+</tr>
+<tr><th scope="row">R2<small>R1 + multi-resolution</small></th>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__2_R2.wav"></audio><span class="score best">PESQ 1.612</span></td>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__2_R2.wav"></audio><span class="score">PESQ 1.412</span></td>
+<td><audio controls preload="none" aria-label="R2, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__2_R2.wav"></audio><span class="score best">PESQ 1.221</span></td>
+</tr>
+<tr><th scope="row">R3<small>R2 + over-suppression penalty</small></th>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, with reverb, utterance 0" src="p5dB_reverb_utt0__2_R3.wav"></audio><span class="score best">PESQ 1.612</span></td>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, with reverb, utterance 5" src="p5dB_reverb_utt5__2_R3.wav"></audio><span class="score">PESQ 1.384</span></td>
+<td><audio controls preload="none" aria-label="R3, 5 dB SNR, with reverb, utterance 10" src="p5dB_reverb_utt10__2_R3.wav"></audio><span class="score">PESQ 1.183</span></td>
+</tr>
+</tbody></table></div>
+<footer><p>Audio derived from <a href="https://www.openslr.org/12">LibriSpeech</a> (CC BY 4.0) and <a href="https://github.com/karoldvl/ESC-50">ESC-50</a> (CC BY-NC 3.0; per-clip credits are in its LICENSE file). Clips were resampled, mixed, processed and rescaled.</p></footer>
+</main>
+<script>document.addEventListener("play",e=>document.querySelectorAll("audio").forEach(a=>a!==e.target&&a.pause()),true)</script>
+</body>
+</html>
